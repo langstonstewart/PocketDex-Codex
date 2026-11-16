@@ -2911,10 +2911,7 @@ class Application(QMainWindow):
         else:
             button = self.sender()
 
-        poke_name = button.property("name") # type: ignore
-
-        if button.property("card_type") == "Pokemon": # type: ignore
-            self.dex_manager.add_to_dex(poke_name)
+        
         
         if self.set_list[button.property("index")]["Quantity"] < 99: # type: ignore
             self.set_list[button.property("index")]["Quantity"] += 1 # type: ignore
@@ -2941,6 +2938,11 @@ class Application(QMainWindow):
 
         if self.global_search:
             self.set_list = self.custom_search_set
+
+        poke_name = button.property("name") # type: ignore
+        
+        if button.property("card_type") == "Pokemon": # type: ignore
+                self.dex_manager.add_to_dex(poke_name)
 
             
 
