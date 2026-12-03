@@ -3206,7 +3206,8 @@ class Application(QMainWindow):
 
         self.switch_scrollbar()
 
-        self.upc_sets_txt.setText(f'<img src="{self.IM.clock_icon[self.mode]}" width="32" height="32" style="vertical-align: bottom;" /> Upcoming Sets:')
+        if hasattr(self, 'upc_sets_txt'):
+            self.upc_sets_txt.setText(f'<img src="{self.IM.clock_icon[self.mode]}" width="32" height="32" style="vertical-align: bottom;" /> Upcoming Sets:')
 
         self.save_settings()
 
